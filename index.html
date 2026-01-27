@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matrix Partners Hero</title>
+    <title>Matrix Hero Section</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -12,57 +12,64 @@
             font-family: 'Inter', sans-serif;
             background-color: #f7f7f7;
         }
-
-        /* Custom grid for the blue graphic to mimic the design */
-        .matrix-grid {
-            display: grid;
-            grid-template-columns: repeat(20, 1fr);
-            grid-template-rows: repeat(15, 1fr);
-            width: 100%;
-            height: 100%;
+        
+        /* Custom utility for the asterisk box */
+        .asterisk-box {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: black;
+            color: white;
+            width: 0.7em;
+            height: 0.9em;
+            margin: 0 0.05em;
+            vertical-align: middle;
+            position: relative;
+            top: -0.05em;
         }
         
-        .cell {
-            background-color: #001e62; /* Deep blue base */
-        }
-
-        /* Opacity variations to create the gradient/grid effect */
-        .col-1 { opacity: 0.3; background-color: #60a5fa; }
-        .col-2 { opacity: 0.4; background-color: #3b82f6; }
-        .col-3 { opacity: 0.6; background-color: #2563eb; }
-        .col-4 { opacity: 0.8; background-color: #1d4ed8; }
-        
-        .row-last-1 { opacity: 0.3; background-color: #60a5fa; }
-        .row-last-2 { opacity: 0.4; background-color: #3b82f6; }
-        .row-last-3 { opacity: 0.5; background-color: #2563eb; }
-
-        /* The main dark block */
-        .main-block {
-            grid-column: 5 / -1;
-            grid-row: 1 / -4;
-            background-color: #001242; /* Darkest Navy */
+        .asterisk-symbol {
+            font-size: 0.8em;
+            line-height: 1;
+            position: relative;
+            top: 0.05em;
         }
     </style>
 </head>
-<body class="h-screen flex flex-col justify-between p-6 md:p-10 overflow-hidden relative">
+<body class="min-h-screen flex flex-col justify-between p-6 md:p-10 lg:p-12 overflow-hidden relative text-gray-900">
+
+    <!-- Background/Right Image Area -->
+    <!-- Using a placeholder image to represent the abstract blue graphic on the right -->
+    <div class="absolute top-0 right-0 w-1/2 h-full z-0 pointer-events-none hidden md:block">
+        <div class="w-full h-full relative">
+            <!-- The design shows a stepped blue gradient grid. We use a placeholder here as requested. -->
+            <!-- We position it to match the visual whitespace at the top -->
+            <img src="https://placehold.co/800x1000/001f5c/001f5c.png?text=+" 
+                 alt="Abstract Blue Grid" 
+                 class="absolute top-[8px] right-0 w-full h-[90%] object-cover opacity-90" 
+                 style="mask-image: linear-gradient(to bottom, black 90%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);">
+            
+            <!-- Overlaying lighter blue strips to mimic the stepped gradient effect of the original design using multiple images/divs would be ideal, 
+                 but per instructions we use an img tag. The solid blue placeholder represents the core visual mass. -->
+        </div>
+    </div>
 
     <!-- Header Section -->
-    <header class="flex w-full relative z-20">
-        <!-- Logo -->
-        <div class="flex items-end text-5xl font-bold tracking-tighter leading-none">
-            <span>matr</span>
-            <div class="bg-black text-white w-[0.7em] h-[0.9em] flex items-center justify-center text-3xl mx-[1px] mb-[1px] pb-2 relative top-[2px]">
-                *
-            </div>
-            <span>x</span>
+    <header class="flex w-full z-10 relative">
+        <!-- Logo Column -->
+        <div class="w-auto">
+            <h1 class="text-5xl md:text-6xl font-bold tracking-tighter leading-none flex items-baseline">
+                matr<span class="asterisk-box"><span class="asterisk-symbol">*</span></span>x
+            </h1>
         </div>
 
-        <!-- Navigation -->
-        <nav class="ml-32 pt-2">
-            <ul class="text-sm font-medium space-y-1 text-black">
-                <li class="flex items-center -ml-4">
-                    <span class="w-1.5 h-1.5 bg-black rounded-full mr-2.5"></span>
-                    About
+        <!-- Navigation Column -->
+        <!-- Positioned with margin to match the layout -->
+        <nav class="ml-24 md:ml-32 lg:ml-48 pt-2">
+            <ul class="text-sm font-medium leading-tight space-y-1">
+                <li class="flex items-center -ml-3.5">
+                    <span class="w-3.5 text-center">•</span>
+                    <span>About</span>
                 </li>
                 <li>Team</li>
                 <li>Portfolio</li>
@@ -71,62 +78,36 @@
         </nav>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="flex-grow relative w-full">
-        
-        <!-- Left Text Content -->
-        <div class="absolute top-[20%] left-0 w-full md:w-[35%] space-y-10 z-10">
-            <p class="text-xl md:text-[1.35rem] font-medium leading-tight tracking-tight text-black">
+    <!-- Main Content Section -->
+    <main class="flex-grow flex flex-col justify-center w-full max-w-[90rem] z-10 relative mt-12 md:mt-0">
+        <div class="w-full md:w-[45%] lg:w-[38%] flex flex-col gap-8">
+            <p class="text-xl md:text-2xl font-medium leading-snug tracking-tight">
                 Matrix is an early-stage venture capital firm, investing from idea through Series A. As a close-knit team of former founders and company builders, we've partnered with companies from Apple and FedEx to Oculus and Canva.
             </p>
-            <p class="text-xl md:text-[1.35rem] font-medium leading-tight tracking-tight text-black">
+            <p class="text-xl md:text-2xl font-medium leading-snug tracking-tight">
                 We're contrarians who invest with conviction, working with founders who have deep technical expertise and a specific vision of the future.
             </p>
-        </div>
-
-        <!-- Right Graphic (Abstract Blue Grid) -->
-        <div class="absolute top-[-80px] right-[-40px] w-[55%] h-[85vh] z-0">
-            <div class="matrix-grid">
-                <!-- Left Edge Gradient Columns -->
-                <!-- We simulate the grid by placing divs that span rows/cols -->
-                
-                <!-- Column 1 (Lightest) -->
-                <div style="grid-column: 1; grid-row: 1 / -1;" class="col-1"></div>
-                <!-- Column 2 -->
-                <div style="grid-column: 2; grid-row: 1 / -1;" class="col-2"></div>
-                <!-- Column 3 -->
-                <div style="grid-column: 3; grid-row: 1 / -1;" class="col-3"></div>
-                <!-- Column 4 -->
-                <div style="grid-column: 4; grid-row: 1 / -1;" class="col-4"></div>
-
-                <!-- The Main Dark Block -->
-                <div class="main-block shadow-2xl"></div>
-
-                <!-- Horizontal Lines/Rows at the bottom to create the grid effect -->
-                <div style="grid-column: 5 / -1; grid-row: 13;" class="row-last-3"></div>
-                <div style="grid-column: 5 / -1; grid-row: 14;" class="row-last-2"></div>
-                <div style="grid-column: 5 / -1; grid-row: 15;" class="row-last-1"></div>
-
-                <!-- Overlay grid lines for texture (optional detail) -->
-                <div style="grid-column: 1/-1; grid-row: 5; height: 1px; background: rgba(255,255,255,0.05);"></div>
-                <div style="grid-column: 1/-1; grid-row: 9; height: 1px; background: rgba(255,255,255,0.05);"></div>
-            </div>
         </div>
     </main>
 
     <!-- Footer Section -->
-    <footer class="flex justify-between items-end w-full relative z-20 pb-2">
-        <div class="text-sm font-medium text-black">
+    <footer class="w-full flex flex-col md:flex-row justify-between items-end z-10 relative text-xs md:text-sm font-medium tracking-tight mt-12">
+        <!-- Left Footer Text -->
+        <div class="w-full md:w-1/3 mb-4 md:mb-0">
             We are steady, engage early, and wear well.
         </div>
-        
-        <div class="text-sm font-medium text-black absolute left-1/2 transform -translate-x-1/2">
+
+        <!-- Center Copyright -->
+        <div class="w-full md:w-1/3 text-left md:text-center mb-4 md:mb-0 text-gray-900">
             &copy; 2025 Matrix Management Corporation
         </div>
 
-        <div class="text-right leading-none">
-            <div class="font-bold text-lg tracking-tight">matrix</div>
-            <div class="text-sm text-gray-800">partners</div>
+        <!-- Right Logo -->
+        <div class="w-full md:w-1/3 flex justify-start md:justify-end">
+            <div class="flex flex-col items-end leading-none">
+                <span class="font-bold text-lg tracking-tight">matrix</span>
+                <span class="text-[10px] text-gray-600 tracking-wide">partners</span>
+            </div>
         </div>
     </footer>
 
