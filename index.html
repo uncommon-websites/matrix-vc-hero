@@ -3,18 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matrix Hero Section</title>
+    <title>Matrix Partners Hero Recreation</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        /* Typography Utilities */
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
         
+        /* Font adjustments to match the neo-grotesque look */
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f7f7f7;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f9f9f9; /* Very light grey background */
+            color: #111;
         }
-        
-        /* Custom utility for the asterisk box */
-        .asterisk-box {
+
+        /* Animation keyframes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+                filter: blur(2px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        .animate-scale-in {
+            opacity: 0;
+            animation: scaleIn 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+        }
+
+        /* Staggered Delays */
+        .delay-0 { animation-delay: 0ms; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-700 { animation-delay: 700ms; }
+
+        /* Custom Logo Styles */
+        .logo-asterisk {
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -28,86 +87,96 @@
             top: -0.05em;
         }
         
-        .asterisk-symbol {
-            font-size: 0.8em;
-            line-height: 1;
+        .logo-asterisk span {
             position: relative;
-            top: 0.05em;
+            top: 0.1em;
+            font-size: 1.2em;
+            line-height: 0;
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
+                animation: none;
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-6 md:p-10 lg:p-12 overflow-hidden relative text-gray-900">
+<body class="min-h-screen flex flex-col justify-between p-6 md:p-10 lg:p-12 overflow-x-hidden">
 
-    <!-- Background/Right Image Area -->
-    <!-- Using a placeholder image to represent the abstract blue graphic on the right -->
-    <div class="absolute top-0 right-0 w-1/2 h-full z-0 pointer-events-none hidden md:block">
-        <div class="w-full h-full relative">
-            <!-- The design shows a stepped blue gradient grid. We use a placeholder here as requested. -->
-            <!-- We position it to match the visual whitespace at the top -->
-            <img src="https://placehold.co/800x1000/001f5c/001f5c.png?text=+" 
-                 alt="Abstract Blue Grid" 
-                 class="absolute top-[8px] right-0 w-full h-[90%] object-cover opacity-90" 
-                 style="mask-image: linear-gradient(to bottom, black 90%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 90%, transparent 100%);">
+    <!-- Main Content Grid -->
+    <main class="flex-grow w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+        
+        <!-- Left Column (Logo, Nav, Text) -->
+        <div class="lg:col-span-5 flex flex-col z-10">
             
-            <!-- Overlaying lighter blue strips to mimic the stepped gradient effect of the original design using multiple images/divs would be ideal, 
-                 but per instructions we use an img tag. The solid blue placeholder represents the core visual mass. -->
-        </div>
-    </div>
+            <!-- Header Row: Logo & Nav -->
+            <div class="flex flex-row items-start mb-24 lg:mb-40">
+                <!-- Logo -->
+                <div class="w-32 md:w-40 animate-fade-in delay-0">
+                    <a href="#" class="text-4xl md:text-5xl font-bold tracking-tighter flex items-center leading-none text-black group">
+                        matr<div class="logo-asterisk"><span>*</span></div>x
+                    </a>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="ml-8 md:ml-16 pt-1.5 animate-fade-in delay-100">
+                    <ul class="text-sm md:text-[15px] font-medium space-y-1 leading-tight text-gray-900">
+                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-black cursor-pointer">About</li>
+                        <li class="pl-4 hover:text-gray-600 transition-colors cursor-pointer">Team</li>
+                        <li class="pl-4 hover:text-gray-600 transition-colors cursor-pointer">Portfolio</li>
+                        <li class="pl-4 hover:text-gray-600 transition-colors cursor-pointer">Contact</li>
+                    </ul>
+                </nav>
+            </div>
 
-    <!-- Header Section -->
-    <header class="flex w-full z-10 relative">
-        <!-- Logo Column -->
-        <div class="w-auto">
-            <h1 class="text-5xl md:text-6xl font-bold tracking-tighter leading-none flex items-baseline">
-                matr<span class="asterisk-box"><span class="asterisk-symbol">*</span></span>x
-            </h1>
+            <!-- Hero Text Content -->
+            <div class="space-y-8 max-w-[340px] md:max-w-sm text-[15px] md:text-base font-medium leading-snug text-gray-900">
+                <p class="animate-fade-in-up delay-200 text-pretty">
+                    Matrix is an early-stage venture capital firm, investing from idea through Series A. As a close-knit team of former founders and company builders, we've partnered with companies from Apple and FedEx to Oculus and Canva.
+                </p>
+                <p class="animate-fade-in-up delay-300 text-pretty">
+                    We're contrarians who invest with conviction, working with founders who have deep technical expertise and a specific vision of the future.
+                </p>
+            </div>
+
         </div>
 
-        <!-- Navigation Column -->
-        <!-- Positioned with margin to match the layout -->
-        <nav class="ml-24 md:ml-32 lg:ml-48 pt-2">
-            <ul class="text-sm font-medium leading-tight space-y-1">
-                <li class="flex items-center -ml-3.5">
-                    <span class="w-3.5 text-center">•</span>
-                    <span>About</span>
-                </li>
-                <li>Team</li>
-                <li>Portfolio</li>
-                <li>Contact</li>
-            </ul>
-        </nav>
-    </header>
-
-    <!-- Main Content Section -->
-    <main class="flex-grow flex flex-col justify-center w-full max-w-[90rem] z-10 relative mt-12 md:mt-0">
-        <div class="w-full md:w-[45%] lg:w-[38%] flex flex-col gap-8">
-            <p class="text-xl md:text-2xl font-medium leading-snug tracking-tight">
-                Matrix is an early-stage venture capital firm, investing from idea through Series A. As a close-knit team of former founders and company builders, we've partnered with companies from Apple and FedEx to Oculus and Canva.
-            </p>
-            <p class="text-xl md:text-2xl font-medium leading-snug tracking-tight">
-                We're contrarians who invest with conviction, working with founders who have deep technical expertise and a specific vision of the future.
-            </p>
+        <!-- Right Column (Visual Graphic) -->
+        <div class="lg:col-span-7 relative h-[400px] lg:h-auto mt-8 lg:mt-0">
+            <!-- 
+               Using a placeholder image to represent the abstract blue data visualization.
+               The original design features horizontal blue bars/gradients.
+            -->
+            <div class="absolute top-0 right-[-2rem] lg:right-[-4rem] w-[110%] h-full animate-scale-in delay-300 origin-top-right">
+                <img 
+                    src="https://placehold.co/1200x800/002060/002060?text=+" 
+                    alt="Abstract Blue Data Visualization" 
+                    class="w-full h-full object-cover object-left-top"
+                >
+                <!-- Overlay to simulate the gradient fade effect seen in screenshot if possible, 
+                     but keeping it simple as per instructions to use img tag -->
+            </div>
         </div>
+
     </main>
 
-    <!-- Footer Section -->
-    <footer class="w-full flex flex-col md:flex-row justify-between items-end z-10 relative text-xs md:text-sm font-medium tracking-tight mt-12">
-        <!-- Left Footer Text -->
-        <div class="w-full md:w-1/3 mb-4 md:mb-0">
+    <!-- Footer -->
+    <footer class="w-full max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-end text-xs md:text-sm font-medium mt-12 pt-6 animate-fade-in delay-500 text-gray-900">
+        <div class="mb-6 md:mb-0 w-full md:w-auto">
             We are steady, engage early, and wear well.
         </div>
-
-        <!-- Center Copyright -->
-        <div class="w-full md:w-1/3 text-left md:text-center mb-4 md:mb-0 text-gray-900">
-            &copy; 2025 Matrix Management Corporation
+        
+        <div class="mb-6 md:mb-0 w-full md:w-auto text-center md:text-left">
+            © 2025 Matrix Management Corporation
         </div>
-
-        <!-- Right Logo -->
-        <div class="w-full md:w-1/3 flex justify-start md:justify-end">
-            <div class="flex flex-col items-end leading-none">
-                <span class="font-bold text-lg tracking-tight">matrix</span>
-                <span class="text-[10px] text-gray-600 tracking-wide">partners</span>
-            </div>
+        
+        <div class="w-full md:w-auto text-left md:text-right leading-none">
+            <span class="block font-bold tracking-tight text-base">matrix</span>
+            <span class="block text-gray-500 text-xs tracking-wide">partners</span>
         </div>
     </footer>
 
