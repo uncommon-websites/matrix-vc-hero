@@ -3,182 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matrix Partners Hero Recreation</title>
+    <title>Matrix Partners</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Typography Utilities */
-        .text-balance { text-wrap: balance; }
-        .text-pretty { text-wrap: pretty; }
-        
-        /* Font adjustments to match the neo-grotesque look */
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f9f9f9; /* Very light grey background */
-            color: #111;
-        }
-
-        /* Animation keyframes */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-                filter: blur(2px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-                filter: blur(0);
-            }
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-
         @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
+            from { opacity: 0; transform: scale(0.97); }
+            to { opacity: 1; transform: scale(1); }
         }
 
-        /* Animation Classes */
         .animate-fade-in-up {
             opacity: 0;
-            animation: fadeInUp 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-fade-in {
             opacity: 0;
-            animation: fadeIn 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
         .animate-scale-in {
             opacity: 0;
-            animation: scaleIn 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+            animation: scaleIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        /* Staggered Delays */
         .delay-0 { animation-delay: 0ms; }
         .delay-100 { animation-delay: 100ms; }
         .delay-200 { animation-delay: 200ms; }
         .delay-300 { animation-delay: 300ms; }
         .delay-400 { animation-delay: 400ms; }
-        .delay-500 { animation-delay: 500ms; }
-        .delay-700 { animation-delay: 700ms; }
 
-        /* Custom Logo Styles */
-        .logo-asterisk {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: black;
-            color: white;
-            width: 0.7em;
-            height: 0.9em;
-            margin: 0 0.05em;
-            vertical-align: middle;
-            position: relative;
-            top: -0.05em;
-        }
-        
-        .logo-asterisk span {
-            position: relative;
-            top: 0.1em;
-            font-size: 1.2em;
-            line-height: 0;
-        }
+        .text-balance { text-wrap: balance; }
+        .text-pretty { text-wrap: pretty; }
 
-        /* Accessibility */
         @media (prefers-reduced-motion: reduce) {
             .animate-fade-in-up, .animate-fade-in, .animate-scale-in {
                 animation: none;
                 opacity: 1;
                 transform: none;
-                filter: none;
             }
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between p-6 md:p-10 lg:p-12 overflow-x-hidden">
+<body class="bg-[#f5f5f5] text-black font-sans h-screen w-full overflow-hidden relative selection:bg-black selection:text-white">
 
-    <!-- Main Content Grid -->
-    <main class="flex-grow w-full max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
+    <!-- Abstract Graphic (CSS Recreation for better cohesion) -->
+    <div class="absolute top-0 right-0 w-[49%] h-[53%] z-0 bg-[#0a192f] overflow-hidden animate-scale-in delay-400 origin-top-right">
+        <!-- Left bands -->
+        <div class="absolute top-0 left-0 w-[2%] h-full bg-[#8abce0]"></div>
+        <div class="absolute top-0 left-[2%] w-[2%] h-full bg-[#6ba4c8]"></div>
+        <div class="absolute top-0 left-[4%] w-[2%] h-full bg-[#4a84a8]"></div>
+        <div class="absolute top-0 left-[6%] w-[2%] h-full bg-[#2a6488]"></div>
+        <div class="absolute top-0 left-[8%] w-[2%] h-full bg-[#0a4468]"></div>
         
-        <!-- Left Column (Logo, Nav, Text) -->
-        <div class="lg:col-span-5 flex flex-col z-10">
-            
-            <!-- Header Row: Logo & Nav -->
-            <div class="flex flex-row items-start mb-24 lg:mb-40">
-                <!-- Logo -->
-                <div class="w-32 md:w-40 animate-fade-in delay-0">
-                    <a href="#" class="text-4xl md:text-5xl font-bold tracking-tighter flex items-center leading-none text-black group">
-                        matr<div class="logo-asterisk"><span>*</span></div>x
-                    </a>
-                </div>
-                
-                <!-- Navigation -->
-                <nav class="ml-8 md:ml-16 pt-1.5 animate-fade-in delay-100">
-                    <ul class="text-sm md:text-[15px] font-medium space-y-1 leading-tight text-gray-900">
-                        <li class="relative pl-4 before:content-['•'] before:absolute before:left-0 before:text-black cursor-pointer">About</li>
-                        <li class="pl-4 hover:text-gray-600 transition-colors cursor-pointer">Team</li>
-                        <li class="pl-4 hover:text-gray-600 transition-colors cursor-pointer">Portfolio</li>
-                        <li class="pl-4 hover:text-gray-600 transition-colors cursor-pointer">Contact</li>
-                    </ul>
-                </nav>
+        <!-- Bottom bands -->
+        <div class="absolute bottom-0 left-0 w-full h-[2%] bg-[#8abce0]"></div>
+        <div class="absolute bottom-[2%] left-0 w-full h-[2%] bg-[#6ba4c8]"></div>
+        <div class="absolute bottom-[4%] left-0 w-full h-[2%] bg-[#4a84a8]"></div>
+        <div class="absolute bottom-[6%] left-0 w-full h-[2%] bg-[#2a6488]"></div>
+        <div class="absolute bottom-[8%] left-0 w-full h-[2%] bg-[#0a4468]"></div>
+
+        <!-- Dark horizontal lines -->
+        <div class="absolute top-[22%] left-0 w-full h-[1.5%] bg-[#030812]"></div>
+        <div class="absolute top-[52%] left-0 w-full h-[1.5%] bg-[#030812]"></div>
+        <div class="absolute top-[82%] left-0 w-full h-[1.5%] bg-[#030812]"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 w-full h-full p-10 md:p-12 flex flex-col justify-between">
+        
+        <!-- Top Section: Logo & Nav -->
+        <div class="flex w-full">
+            <!-- Logo -->
+            <div class="w-[23%] animate-fade-in delay-0">
+                <a href="#" class="inline-flex items-center text-[44px] font-black tracking-tighter leading-none hover:opacity-80 transition-opacity duration-200">
+                    matr
+                    <span class="bg-black text-white w-[22px] h-[38px] flex items-center justify-center mx-[2px] relative top-[-1px]">
+                        <span class="text-[42px] leading-none absolute top-[5px]">*</span>
+                    </span>
+                    x
+                </a>
             </div>
 
-            <!-- Hero Text Content -->
-            <div class="space-y-8 max-w-[340px] md:max-w-sm text-[15px] md:text-base font-medium leading-snug text-gray-900">
-                <p class="animate-fade-in-up delay-200 text-pretty">
-                    Matrix is an early-stage venture capital firm, investing from idea through Series A. As a close-knit team of former founders and company builders, we've partnered with companies from Apple and FedEx to Oculus and Canva.
-                </p>
-                <p class="animate-fade-in-up delay-300 text-pretty">
-                    We're contrarians who invest with conviction, working with founders who have deep technical expertise and a specific vision of the future.
-                </p>
+            <!-- Navigation -->
+            <nav class="w-[27%] animate-fade-in delay-100 mt-2">
+                <ul class="text-[15px] font-bold leading-[1.3] tracking-tight flex flex-col gap-[2px]">
+                    <li class="relative flex items-center">
+                        <span class="absolute -left-[16px] text-[20px] leading-none top-[-2px]">&bull;</span>
+                        <a href="#" class="hover:opacity-70 transition-opacity duration-200">About</a>
+                    </li>
+                    <li class="relative flex items-center">
+                        <a href="#" class="hover:opacity-70 transition-opacity duration-200">Team</a>
+                    </li>
+                    <li class="relative flex items-center">
+                        <a href="#" class="hover:opacity-70 transition-opacity duration-200">Portfolio</a>
+                    </li>
+                    <li class="relative flex items-center">
+                        <a href="#" class="hover:opacity-70 transition-opacity duration-200">Contact</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Middle Section: Main Text -->
+        <div class="absolute top-[45%] left-[23%] w-[28%] max-w-[420px] animate-fade-in-up delay-200">
+            <p class="text-[17px] font-bold leading-[1.25] tracking-tight text-pretty mb-6">
+                Matrix is an early-stage venture capital firm, investing from idea through Series A. As a close-knit team of former founders and company builders, we've partnered with companies from Apple and FedEx to Oculus and Canva.
+            </p>
+            <p class="text-[17px] font-bold leading-[1.25] tracking-tight text-pretty">
+                We're contrarians who invest with conviction, working with founders who have deep technical expertise and a specific vision of the future.
+            </p>
+        </div>
+
+        <!-- Bottom Section: Footer -->
+        <div class="flex justify-between items-end w-full animate-fade-in delay-300 pb-1">
+            <!-- Left Footer Text -->
+            <div class="w-1/3 text-[13px] font-bold tracking-tight text-left">
+                We are steady, engage early, and wear well.
             </div>
 
-        </div>
+            <!-- Center Footer Text -->
+            <div class="w-1/3 text-center text-[13px] font-bold tracking-tight">
+                &copy; 2025 Matrix Management Corporation
+            </div>
 
-        <!-- Right Column (Visual Graphic) -->
-        <div class="lg:col-span-7 relative h-[400px] lg:h-auto mt-8 lg:mt-0">
-            <!-- 
-               Using a placeholder image to represent the abstract blue data visualization.
-               The original design features horizontal blue bars/gradients.
-            -->
-            <div class="absolute top-0 right-[-2rem] lg:right-[-4rem] w-[110%] h-full animate-scale-in delay-300 origin-top-right">
-                <img 
-                    src="https://placehold.co/1200x800/002060/002060?text=+" 
-                    alt="Abstract Blue Data Visualization" 
-                    class="w-full h-full object-cover object-left-top"
-                >
-                <!-- Overlay to simulate the gradient fade effect seen in screenshot if possible, 
-                     but keeping it simple as per instructions to use img tag -->
+            <!-- Right Footer Logo -->
+            <div class="w-1/3 flex flex-col items-end justify-end leading-none text-right">
+                <span class="text-[22px] font-black tracking-tighter">matrix</span>
+                <span class="text-[11px] font-bold tracking-tight mt-[2px]">partners</span>
             </div>
         </div>
 
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-end text-xs md:text-sm font-medium mt-12 pt-6 animate-fade-in delay-500 text-gray-900">
-        <div class="mb-6 md:mb-0 w-full md:w-auto">
-            We are steady, engage early, and wear well.
-        </div>
-        
-        <div class="mb-6 md:mb-0 w-full md:w-auto text-center md:text-left">
-            © 2025 Matrix Management Corporation
-        </div>
-        
-        <div class="w-full md:w-auto text-left md:text-right leading-none">
-            <span class="block font-bold tracking-tight text-base">matrix</span>
-            <span class="block text-gray-500 text-xs tracking-wide">partners</span>
-        </div>
-    </footer>
+    </div>
 
 </body>
 </html>
